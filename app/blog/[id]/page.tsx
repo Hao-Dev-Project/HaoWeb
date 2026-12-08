@@ -11,6 +11,12 @@ import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/atom-one-light.css";
 
+// Build every post as a static page; unknown ids become the 404 page.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return postsData.map((_, i) => ({ id: String(i) }));
+}
+
 export async function generateMetadata({
   params,
 }: {
