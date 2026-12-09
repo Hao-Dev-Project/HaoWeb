@@ -16,9 +16,6 @@ export default function NotFound() {
           <Link href="/" className="px-6 py-3 rounded-full bg-warm-text text-cream-50 text-sm font-semibold hover:bg-terracotta-text transition-colors duration-300">
             回首頁
           </Link>
-          <Link href="/blog" className="px-6 py-3 rounded-full border border-cream-400 bg-white/60 text-warm-text text-sm font-semibold hover:bg-white transition-colors duration-300">
-            看文章
-          </Link>
         </div>
       </section>
       <Footer />
