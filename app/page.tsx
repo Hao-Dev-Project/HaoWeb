@@ -88,15 +88,6 @@ export default function Home() {
               <span className="inline-block">以及過程中學到的東西。</span>
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
-              <a
-                href="#projects"
-                className="px-6 py-3 rounded-full bg-warm-text text-cream-50 text-sm font-semibold hover:bg-terracotta-text transition-colors duration-300"
-              >
-                看作品
-              </a>
-            </div>
-
           </div>
 
           <div className="flex-1 flex justify-center md:justify-end">
