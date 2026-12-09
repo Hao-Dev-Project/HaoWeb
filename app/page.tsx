@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Typewriter from "@/components/Typewriter";
-import postsData from "@/app/data/posts.json";
-
-// Find a blog post by its cover image (unique per post), so links survive reordering.
-function postHref(cover: string) {
-  const idx = postsData.findIndex((p) => p.cover === cover);
-  return idx >= 0 ? `/blog/${idx}` : "/blog";
-}
 
 const projects = [
   {
@@ -45,17 +37,16 @@ type Contest = {
   name: string;
   detail?: string;
   award: string;
-  cover: string;
 };
 
 const contests: Contest[] = [
-  { date: "2026.Feb", name: "115 全國專題實作及創意競賽（電機電子群）", detail: "複賽・專題組", award: "佳作", cover: "/115.jpg" },
-  { date: "2025.Dec", name: "114 全國高級中等學校工業類技藝競賽", detail: "機器人職種", award: "優勝五", cover: "/114.jpg" },
-  { date: "2025.Apr", name: "第 65 屆第一分區科學展覽會", award: "佳作", cover: "/65.png" },
-  { date: "2025.Mar", name: "第 55 屆分區技能競賽", detail: "自主機器人職種", award: "佳作（第六名）", cover: "/55.jpeg" },
-  { date: "2025.Feb", name: "114 全國專題實作及創意競賽（電機電子群）", detail: "複賽・專題組", award: "佳作", cover: "/114mr.jpg" },
-  { date: "2025.Feb", name: "IEYI 世界青少年發明展臺灣選拔賽", detail: "農糧技術類", award: "銀牌", cover: "/2025ieyi.png" },
-  { date: "2024.Mar", name: "第 54 屆分區技能競賽", detail: "機器人職種", award: "佳作（第八名）", cover: "/54.png" },
+  { date: "2026.Feb", name: "115 全國專題實作及創意競賽（電機電子群）", detail: "複賽・專題組", award: "佳作" },
+  { date: "2025.Dec", name: "114 全國高級中等學校工業類技藝競賽", detail: "機器人職種", award: "優勝五" },
+  { date: "2025.Apr", name: "第 65 屆第一分區科學展覽會", award: "佳作" },
+  { date: "2025.Mar", name: "第 55 屆分區技能競賽", detail: "自主機器人職種", award: "佳作（第六名）" },
+  { date: "2025.Feb", name: "114 全國專題實作及創意競賽（電機電子群）", detail: "複賽・專題組", award: "佳作" },
+  { date: "2025.Feb", name: "IEYI 世界青少年發明展臺灣選拔賽", detail: "農糧技術類", award: "銀牌" },
+  { date: "2024.Mar", name: "第 54 屆分區技能競賽", detail: "機器人職種", award: "佳作（第八名）" },
 ];
 
 function SectionTitle({ en, zh }: { en: string; zh: string }) {
@@ -104,12 +95,6 @@ export default function Home() {
               >
                 看作品
               </a>
-              <Link
-                href="/blog"
-                className="px-6 py-3 rounded-full border border-cream-400 bg-white/60 text-warm-text text-sm font-semibold hover:bg-white hover:border-warm-muted transition-colors duration-300"
-              >
-                讀文章
-              </Link>
             </div>
 
           </div>
@@ -138,10 +123,9 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {projects.map((p, i) => (
-            <Link
+            <article
               key={p.title}
-              href={postHref(p.cover)}
-              className={`group warm-card warm-card-hover overflow-hidden flex flex-col ${
+              className={`warm-card overflow-hidden flex flex-col ${
                 i === 0 ? "md:col-span-2 md:flex-row" : ""
               }`}
             >
@@ -155,11 +139,11 @@ export default function Home() {
                   alt={p.title}
                   fill
                   sizes={i === 0 ? "(min-width: 768px) 600px, 100vw" : "(min-width: 768px) 480px, 100vw"}
-                  className={`${p.imageClass} group-hover:scale-105 transition-transform duration-700 ease-out`}
+                  className={p.imageClass}
                 />
               </div>
               <div className={`p-6 md:p-8 flex flex-col ${i === 0 ? "md:w-2/5 md:justify-center" : "flex-1"}`}>
-                <h3 className={`font-serif font-bold text-warm-text mb-3 group-hover:text-amber-text transition-colors ${i === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>
+                <h3 className={`font-serif font-bold text-warm-text mb-3 ${i === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>
                   {p.title}
                 </h3>
                 <p className="text-sm text-warm-sub leading-relaxed mb-3">{p.description}</p>
@@ -171,11 +155,8 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-                <span className="mt-5 text-sm font-semibold text-amber-text group-hover:text-terracotta-text transition-colors">
-                  看開發過程 →
-                </span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>
@@ -187,27 +168,17 @@ export default function Home() {
         <div className="warm-card p-4 md:p-6">
           <ul className="divide-y divide-cream-300">
             {contests.map((c) => (
-              <li key={c.name}>
-                <Link
-                  href={postHref(c.cover)}
-                  className="group flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 px-3 md:px-4 py-4 rounded-xl hover:bg-white/80 transition-colors duration-300"
-                >
+              <li key={c.name} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 px-3 md:px-4 py-4">
                   <time className="text-xs font-medium text-warm-muted tracking-wider sm:w-20 shrink-0">{c.date}</time>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-warm-text group-hover:text-amber-text transition-colors">{c.name}</h3>
+                    <h3 className="font-medium text-warm-text">{c.name}</h3>
                     {c.detail && <p className="text-sm text-warm-sub mt-0.5">{c.detail}</p>}
                   </div>
-                  <div className="flex items-center gap-3 mt-2 sm:mt-0">
-                    <span
-                      className="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-cream-200 text-warm-sub border-cream-300"
-                    >
+                  <div className="mt-2 sm:mt-0">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-cream-200 text-warm-sub border-cream-300">
                       {c.award}
                     </span>
-                    <span className="text-warm-muted group-hover:text-amber-text group-hover:translate-x-0.5 transition-all" aria-hidden="true">
-                      →
-                    </span>
                   </div>
-                </Link>
               </li>
             ))}
           </ul>
