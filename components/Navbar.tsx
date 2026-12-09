@@ -27,13 +27,6 @@ export default function Navbar() {
     }
   };
 
-  const handleBlogClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/blog") {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
   const linkClass = "px-1 py-1 hover:text-warm-text transition-colors duration-300";
 
   return (
@@ -68,17 +61,6 @@ export default function Navbar() {
               {s.label}
             </Link>
           ))}
-          <Link
-            href="/blog"
-            onClick={handleBlogClick}
-            className={
-              pathname?.startsWith("/blog")
-                ? "px-1 py-1 text-terracotta-text font-semibold"
-                : linkClass
-            }
-          >
-            文章
-          </Link>
           <Link
             href="#contact"
             onClick={(e) => {
