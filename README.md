@@ -16,8 +16,7 @@
 | 語言 | TypeScript |
 | 樣式 | Tailwind CSS 3、PostCSS |
 | 內容渲染 | react-markdown、rehype-highlight |
-| 圖片最佳化 | next/image |
-| 部署 | Vercel |
+| 部署 | Cloudflare Workers（靜態網站） |
 
 ## 聯絡
 
