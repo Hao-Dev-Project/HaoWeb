@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Typewriter from "@/components/Typewriter";
+import postsData from "@/app/data/posts.json";
+
+// Find a blog post by its cover image (unique per post), so links survive reordering.
+function postHref(cover: string) {
+  const idx = postsData.findIndex((p) => p.cover === cover);
+  return idx >= 0 ? `/blog/${idx}` : "/blog";
+}
 
 const projects = [
   {
@@ -114,9 +122,10 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {projects.map((p, i) => (
-            <article
+            <Link
               key={p.title}
-              className={`warm-card overflow-hidden flex flex-col ${
+              href={postHref(p.cover)}
+              className={`group warm-card warm-card-hover overflow-hidden flex flex-col ${
                 i === 0 ? "md:col-span-2 md:flex-row" : ""
               }`}
             >
@@ -130,11 +139,11 @@ export default function Home() {
                   alt={p.title}
                   fill
                   sizes={i === 0 ? "(min-width: 768px) 600px, 100vw" : "(min-width: 768px) 480px, 100vw"}
-                  className={p.imageClass}
+                  className={`${p.imageClass} group-hover:scale-105 transition-transform duration-700 ease-out`}
                 />
               </div>
               <div className={`p-6 md:p-8 flex flex-col ${i === 0 ? "md:w-2/5 md:justify-center" : "flex-1"}`}>
-                <h3 className={`font-serif font-bold text-warm-text mb-3 ${i === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>
+                <h3 className={`font-serif font-bold text-warm-text mb-3 group-hover:text-amber-text transition-colors ${i === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>
                   {p.title}
                 </h3>
                 <p className="text-sm text-warm-sub leading-relaxed mb-3">{p.description}</p>
@@ -146,8 +155,11 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
+                <span className="mt-5 text-sm font-semibold text-amber-text group-hover:text-terracotta-text transition-colors">
+                  看開發過程 →
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
