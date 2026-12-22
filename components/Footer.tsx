@@ -1,3 +1,5 @@
+import Year from "@/components/Year";
+
 export default function Footer() {
   return (
     <footer
@@ -21,7 +23,7 @@ export default function Footer() {
           <span className="text-sm font-semibold tracking-wide">hi@haoge.dev</span>
         </a>
       </div>
-      <div className="text-center pb-8 text-warm-muted text-xs">© 2026 Hao. All Rights Reserved.</div>
+      <div className="text-center pb-8 text-warm-muted text-xs">© <Year /> Hao. All Rights Reserved.</div>
     </footer>
   );
 }

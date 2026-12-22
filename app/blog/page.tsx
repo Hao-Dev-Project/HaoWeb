@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,18 +7,6 @@ import postsData from "@/app/data/posts.json";
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState("全部");
-  const [refreshKey, setRefreshKey] = useState(0);
-
-  // Trigger page fade-in animation again on navbar re-click and reset category
-  useEffect(() => {
-    const handleRefresh = () => {
-      setRefreshKey((prev) => prev + 1);
-      setSelectedCategory("全部");
-    };
-    window.addEventListener("refresh-blog", handleRefresh);
-    return () => window.removeEventListener("refresh-blog", handleRefresh);
-  }, []);
-
   // Dynamically extract categories
   const categories = useMemo(() => {
     const cats = Array.from(new Set(postsData.map((p) => p.category).filter(Boolean)));
@@ -41,7 +29,7 @@ export default function Blog() {
   };
 
   return (
-    <main key={refreshKey} className="min-h-screen bg-cream-100 text-warm-text font-sans relative overflow-x-clip flex flex-col">
+    <main className="min-h-screen bg-cream-100 text-warm-text font-sans relative overflow-x-clip flex flex-col">
       {/* Subtle warm decorative blobs */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-[10%] -left-[10%] w-[35rem] h-[35rem] bg-amber-accent/8 rounded-full filter blur-[100px]"></div>
@@ -79,7 +67,7 @@ export default function Blog() {
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map((post, idx) => {
+          {filteredPosts.map((post) => {
             // Find the original index of the post in postsData to link correctly
             const originalIndex = postsData.findIndex((p) => p.title === post.title);
 
