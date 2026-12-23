@@ -10,7 +10,8 @@ export default function Footer() {
         <div className="space-y-3">
           <h2 className="text-lg font-serif font-bold text-warm-text">聯絡我</h2>
           <p className="text-sm text-warm-sub leading-relaxed max-w-md">
-            想交流比賽經驗、討論技術，或有合作機會，都歡迎寫信給我，我會盡快回覆。
+            <span className="inline-block">想交流比賽經驗、討論技術，或有合作機會，</span>
+            <span className="inline-block">都歡迎寫信給我，我會盡快回覆。</span>
           </p>
         </div>
         <a
