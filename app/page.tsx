@@ -57,6 +57,17 @@ const contests: Contest[] = [
   { date: "2024.Mar", name: "第 54 屆分區技能競賽", detail: "機器人職種", award: "佳作（第八名）" },
 ];
 
+// Badge and dot colours: medals in terracotta, honourable mentions in amber, the rest neutral.
+function awardTone(award: string) {
+  if (/金|銀|銅/.test(award)) {
+    return { dot: "bg-terracotta-text", badge: "bg-terracotta/10 text-terracotta-text border-terracotta/25" };
+  }
+  if (award.includes("佳作")) {
+    return { dot: "bg-amber-accent", badge: "bg-amber-accent/15 text-amber-text border-amber-accent/30" };
+  }
+  return { dot: "bg-warm-muted", badge: "bg-cream-200 text-warm-sub border-cream-300" };
+}
+
 function SectionTitle({ en, zh }: { en: string; zh: string }) {
   return (
     <div className="mb-8 md:mb-10">
@@ -100,7 +111,7 @@ export default function Home() {
 
           <div className="flex-1 flex justify-center md:justify-end">
             <div className="relative group">
-              <div className="absolute -inset-4 bg-amber-accent/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
+              <div className="absolute -inset-4 bg-amber-accent/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
               <div className="relative w-52 h-52 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-cream-300 bg-cream-200 shadow-lg transition-transform duration-500 group-hover:scale-105">
                 <Image src="/me.png" alt="Hao 的照片" fill priority sizes="(min-width: 768px) 288px, 208px" className="object-cover scale-110" />
               </div>
@@ -150,13 +161,14 @@ export default function Home() {
                 <p className="text-xs text-warm-muted mb-5">{p.award}</p>
                 <div className="mt-auto flex flex-wrap gap-2">
                   {p.tags.map((t) => (
-                    <span key={t} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-cream-200 text-warm-sub border border-cream-300">
+                    <span key={t} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-cream-200 text-warm-sub border border-cream-300 group-hover:bg-cream-100 group-hover:border-amber-accent/30 transition-colors duration-300">
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="mt-5 text-sm font-semibold text-amber-text group-hover:text-terracotta-text transition-colors">
-                  看開發過程 →
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-amber-text group-hover:text-terracotta-text transition-colors duration-300">
+                  看開發過程
+                  <span className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true">→</span>
                 </span>
               </div>
             </Link>
@@ -168,23 +180,31 @@ export default function Home() {
       <section id="contest" className="max-w-5xl mx-auto w-full px-6 md:px-8 py-12 md:py-16 relative z-10 scroll-mt-20">
         <SectionTitle en="Contest" zh="比賽經歷" />
 
-        <div className="warm-card p-4 md:p-6">
-          <ul className="divide-y divide-cream-300">
-            {contests.map((c) => (
-              <li key={c.name} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 px-3 md:px-4 py-4">
-                  <time className="text-xs font-medium text-warm-muted tracking-wider sm:w-20 shrink-0">{c.date}</time>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-warm-text">{c.name}</h3>
+        <div className="warm-card px-5 py-6 md:px-8 md:py-8">
+          <ol>
+            {contests.map((c) => {
+              const tone = awardTone(c.award);
+              return (
+                <li key={c.name} className="group/item flex gap-4 md:gap-6">
+                  <time className="hidden md:block w-20 shrink-0 pt-0.5 text-right text-xs font-medium text-warm-muted tracking-wider">
+                    {c.date}
+                  </time>
+                  <div className="relative flex-1 min-w-0 border-l border-cream-300 pl-6 md:pl-8 pb-8 group-last/item:pb-0">
+                    <span
+                      className={`absolute -left-[6px] top-1.5 w-[11px] h-[11px] rounded-full ring-4 ring-cream-50 ${tone.dot}`}
+                      aria-hidden="true"
+                    />
+                    <time className="md:hidden block text-xs font-medium text-warm-muted tracking-wider mb-1">{c.date}</time>
+                    <h3 className="font-medium text-warm-text leading-snug">{c.name}</h3>
                     {c.detail && <p className="text-sm text-warm-sub mt-0.5">{c.detail}</p>}
-                  </div>
-                  <div className="mt-2 sm:mt-0">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-cream-200 text-warm-sub border-cream-300">
+                    <span className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium border ${tone.badge}`}>
                       {c.award}
                     </span>
                   </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
