@@ -12,13 +12,31 @@ const sections = [
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (pathname !== "/") return setActiveId(null);
+      // Highlight the section under the navbar; the footer counts once the page bottom is reached.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current: string | null = atBottom ? "contact" : null;
+      if (!current) {
+        for (const id of ["projects", "contest", "contact"]) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) current = id;
+        }
+      }
+      setActiveId(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   const handleScrollClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     if (pathname === "/") {
@@ -34,7 +52,10 @@ export default function Navbar() {
     }
   };
 
-  const linkClass = "px-1 py-1 hover:text-warm-text transition-colors duration-300";
+  const linkClass = (active: boolean) =>
+    `px-1 py-1 transition-colors duration-300 active:text-terracotta-text ${
+      active ? "text-terracotta-text" : "hover:text-warm-text"
+    }`;
 
   return (
     <header
@@ -63,7 +84,8 @@ export default function Navbar() {
               key={s.id}
               href={`/#${s.id}`}
               onClick={(e) => handleScrollClick(e, s.id)}
-              className={linkClass}
+              aria-current={activeId === s.id ? "true" : undefined}
+              className={linkClass(activeId === s.id)}
             >
               {s.label}
             </Link>
@@ -71,11 +93,8 @@ export default function Navbar() {
           <Link
             href="/blog"
             onClick={handleBlogClick}
-            className={
-              pathname?.startsWith("/blog")
-                ? "px-1 py-1 text-terracotta-text font-semibold"
-                : linkClass
-            }
+            aria-current={pathname?.startsWith("/blog") ? "page" : undefined}
+            className={linkClass(!!pathname?.startsWith("/blog"))}
           >
             文章
           </Link>
@@ -85,7 +104,8 @@ export default function Navbar() {
               e.preventDefault();
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className={linkClass}
+            aria-current={activeId === "contact" ? "true" : undefined}
+            className={linkClass(activeId === "contact")}
           >
             聯絡
           </Link>
