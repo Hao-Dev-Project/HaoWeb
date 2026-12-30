@@ -48,7 +48,7 @@ type Contest = {
 };
 
 const contests: Contest[] = [
-  { date: "2026.Nov", name: "2026 大專資訊應用服務創新競賽", detail: "Landseed 聯新國際智慧健康照護組", award: "入圍決賽" },
+  { date: "2026.Nov", name: "2026 大專院校資訊應用服務創新競賽", detail: "Landseed 聯新國際智慧健康照護組", award: "入圍決賽" },
   { date: "2026.Feb", name: "115 全國專題實作及創意競賽（電機電子群）", detail: "複賽・專題組", award: "佳作" },
   { date: "2025.Dec", name: "114 全國高級中等學校工業類技藝競賽", detail: "機器人職種", award: "優勝五" },
   { date: "2025.Apr", name: "第 65 屆第一分區科學展覽會", award: "佳作" },
